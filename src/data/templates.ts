@@ -121,12 +121,29 @@ export const getRank = (t: WeddingTemplate): number => {
 };
 
 /**
- * "Best mix" order: each plan's #1 design first, then each plan's #2, and so on
+ * Shop-window order: these designs are shown first, in this order (one per price per row:
+ * A, B, C, D, E). Best sellers and the most striking designs lead, so the first screen sells.
+ * Change the order here; codes not listed follow in the "best mix" order below.
+ */
+export const FEATURED_ORDER = [
+  'A3', 'B1', 'C1', 'D1', 'E1',
+  'A4', 'B3', 'C2', 'D4', 'E2',
+  'A2', 'B2', 'C8', 'D2', 'E5',
+  'A7', 'B5', 'C5', 'D10', 'E8',
+];
+
+/**
+ * "Best mix" order: FEATURED_ORDER first, then each plan's #1 design, then each plan's #2, and so on
  * (A1, B1, C1, D1, E1, A2, B2, …), so the first screen shows the best of every price.
  */
-export const sortFeaturedMix = (templates: WeddingTemplate[]): WeddingTemplate[] =>
-  [...templates].sort(
-    (a, b) => getRank(a) - getRank(b) || a.collection.localeCompare(b.collection)
+export const sortFeaturedMix = (templates: WeddingTemplate[]): WeddingTemplate[] => {
+  const pos = (t: WeddingTemplate) => {
+    const i = FEATURED_ORDER.indexOf(t.id);
+    return i < 0 ? FEATURED_ORDER.length : i;
+  };
+  return [...templates].sort(
+    (a, b) => pos(a) - pos(b) || getRank(a) - getRank(b) || a.collection.localeCompare(b.collection)
   );
+};
 
 export const formatPrice = (price: number) => `₹${price.toLocaleString('en-IN')}`;
