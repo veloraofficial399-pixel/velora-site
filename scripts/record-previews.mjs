@@ -32,24 +32,37 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // Per-design tweaks for sites the automatic "open" detection gets wrong.
 // tap: [x, y] as fractions of the screen (where the real opening target is). wait: extra settle time (ms).
 const OVERRIDES = {
-  B6: { tap: [0.5, 0.03], afterOpen: 0 }, // N17 kayal: no opening screen; harmless tap at the very top, then scroll
-  C4: { tap: [0.5, 0.6], afterOpen: 3000 }, // N14 velvet: "tap to open" is inside the intro video; names fade in late
-  C7: { tap: [0.5, 0.5] }, // N16 malligai: whole hero is the door tap area
-  B5: { screencast: true, afterOpen: 4500 }, // heavy Next.js page (long intro): screenshot polling is too slow (choppy video)
-  C3: { screencast: true },
+  B9: { tap: [0.5, 0.03], afterOpen: 0 }, // N17 kayal: no opening screen; harmless tap at the very top, then scroll
+  C6: { tap: [0.5, 0.6], afterOpen: 3000 }, // N14 velvet: "tap to open" is inside the intro video; names fade in late
+  C10: { tap: [0.5, 0.5] }, // N16 malligai: whole hero is the door tap area
+  B7: { screencast: true, afterOpen: 4500 }, // heavy Next.js page (long intro): screenshot polling is too slow (choppy video)
+  C4: { screencast: true },
   A2: { tap: [0.5, 0.47] }, // envelope with wax seal
-  A6: { tap: [0.5, 0.45] }, // green envelope
+  A9: { tap: [0.5, 0.45] }, // green envelope
   C1: { tap: [0.5, 0.5] }, // navy envelope (whole card is the button)
-  E4: { tap: [0.5, 0.5] }, // DA monogram envelope
+  E5: { tap: [0.5, 0.5] }, // DA monogram envelope
   B1: { wait: 6000 }, // heavy background image; the button ignores taps until it has loaded
-  B3: { wait: 6000 }, // long fade-in intro
-  B10: { jsClick: '.ribbon-btn' }, // the ribbon bow button: a real touch doesn't reach it, a DOM click does
-  D8: { tap: [0.5, 0.44] }, // the wax seal
-  E3: { wait: 5000 }, // ticket page wires its click handler late
-  E6: { wait: 4000 },
-  A5: { tap: [0.5, 0.64] }, // the temple door's touch icon
+  B4: { wait: 6000 }, // long fade-in intro
+  B14: { jsClick: '.ribbon-btn' }, // the ribbon bow button: a real touch doesn't reach it, a DOM click does
+  D9: { tap: [0.5, 0.44] }, // the wax seal
+  E4: { wait: 5000 }, // ticket page wires its click handler late
+  E7: { wait: 4000 },
+  A7: { tap: [0.5, 0.64] }, // the temple door's touch icon
   A1: { hide: ['.skip-intro', 'button[aria-label*="sound" i]', 'button[aria-label*="skip" i]'] },
-  C2: { hide: ['button[aria-label*="skip" i]', '.skip', '.skip-opening', '.music-toggle', '.music-btn'] },
+  C3: { hide: ['button[aria-label*="skip" i]', '.skip', '.skip-opening', '.music-toggle', '.music-btn'] },
+  A5: { tap: [0.5, 0.5], wait: 0, afterOpen: 9500 }, // N19 Arham & Sehar
+  E2: { tap: [0.5, 0.87], wait: 0, afterOpen: 1500 }, // N20 Areeba & Saad
+  A8: { tap: [0.5, 0.5], wait: 0, afterOpen: 9500 }, // N21 Rehan & Afiya
+  B8: { tap: [0.5, 0.855], wait: 0, afterOpen: 1000 }, // N22 Sameera & Owais
+  C2: { tap: [0.5, 0.72], wait: 0, afterOpen: 2000 }, // N23 Inaya & Faizan
+  B11: { tap: [0.5, 0.5], wait: 1000, afterOpen: 2000 }, // N24 Rumaisa & Ehsan
+  A3: { tap: [0.5, 0.5], wait: 0, afterOpen: 4000 }, // N25 Ishani & Kabir
+  D2: { tap: [0.5, 0.5], wait: 0, afterOpen: 7500 }, // N26 Aditi & Vihaan
+  C5: { tap: [0.5, 0.54], wait: 0, afterOpen: 1500 }, // N27 Alisha & Zubair
+  B5: { tap: [0.5, 0.6], wait: 0, afterOpen: 2500 }, // N28 Saqib & Huma
+  A11: { tap: [0.5, 0.5], wait: 0, afterOpen: 1000 }, // N29 Tariq & Mahnoor
+  B2: { tap: [0.5, 0.5], wait: 0, afterOpen: 6500 }, // N30 Junaid & Hafsa
+  C8: { tap: [0.5, 0.567], wait: 0, afterOpen: 3500 }, // N31 Aryan & Tanvi
 };
 
 // Static stylesheet added to every page (no timers / scripts running while recording): hides music / sound / skip controls.
