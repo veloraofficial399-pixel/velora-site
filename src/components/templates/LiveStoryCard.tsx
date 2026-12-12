@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Crown } from 'lucide-react';
+import { Crown, Heart } from 'lucide-react';
+import { useShortlist } from '../../hooks/useShortlist';
 import { WeddingTemplate } from '../../types';
 import { formatPrice, getRank } from '../../data/templates';
 
@@ -49,6 +50,8 @@ export const LiveStoryCard: React.FC<LiveStoryCardProps> = ({ template, onOpen, 
   const [blobSrc, setBlobSrc] = useState<string | null>(null);
   const [inRange, setInRange] = useState(priority); // within ~800px of the screen right now
   const isSignature = getRank(template) === 1;
+  const shortlist = useShortlist();
+  const liked = shortlist.has(template.id);
 
   // Load when close to the screen; only play while actually on screen.
   useEffect(() => {
@@ -133,6 +136,7 @@ export const LiveStoryCard: React.FC<LiveStoryCardProps> = ({ template, onOpen, 
   }, [noVideo]);
 
   return (
+    <div className="relative">
     <button
       type="button"
       onClick={() => onOpen(template)}
@@ -191,7 +195,26 @@ export const LiveStoryCard: React.FC<LiveStoryCardProps> = ({ template, onOpen, 
         <span className="absolute top-2 right-0 pl-2.5 pr-2 py-0.5 rounded-l-full bg-[#8B1E2D] text-white text-[11px] sm:text-xs font-semibold shadow-md">
           {formatPrice(template.price)}
         </span>
+
+        {/* 🔥 Bestseller */}
+        {template.isPopular && (
+          <span className="absolute bottom-2 left-2 flex items-center gap-1 px-2 py-0.5 rounded-full bg-gradient-to-r from-[#E4C78F] to-[#C6A16B] text-[#34251D] text-[10px] sm:text-[11px] font-bold uppercase tracking-wide shadow-md">
+            <span aria-hidden="true">🔥</span>Bestseller
+          </span>
+        )}
       </div>
     </button>
+
+    {/* ❤️ Shortlist (a separate button, so it doesn't open the design) */}
+    <button
+      type="button"
+      onClick={() => shortlist.toggle(template.id)}
+      aria-pressed={liked}
+      aria-label={liked ? `Remove ${template.id} from shortlist` : `Add ${template.id} to shortlist`}
+      className="absolute bottom-2.5 right-2.5 sm:bottom-3 sm:right-3 z-10 w-9 h-9 rounded-full flex items-center justify-center bg-white/90 backdrop-blur-sm shadow-md border border-white active:scale-90 transition-transform"
+    >
+      <Heart className={`w-[18px] h-[18px] transition-colors ${liked ? 'fill-[#E0245E] text-[#E0245E]' : 'text-[#34251D]'}`} />
+    </button>
+    </div>
   );
 };

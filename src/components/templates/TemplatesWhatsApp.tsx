@@ -32,7 +32,8 @@ const session = { shown: 0, lastAt: 0, scrollAt: 0, clicked: false, started: 0 }
  * already typed. A small bubble beside it appears a few times while the visitor browses: first after the
  * welcome guide, then again after they have scrolled through more cards. Never after they tap the button.
  */
-export const TemplatesWhatsApp: React.FC = () => {
+/** raised: the shortlist bar is showing at the bottom, so the button sits above it. */
+export const TemplatesWhatsApp: React.FC<{ raised?: boolean }> = ({ raised = false }) => {
   const { getWhatsAppLink } = useStore();
   const [hint, setHint] = useState<[string, string] | null>(null);
   const hideTimer = useRef<ReturnType<typeof setTimeout>>();
@@ -72,7 +73,11 @@ export const TemplatesWhatsApp: React.FC = () => {
   }, []);
 
   return (
-    <div className="fixed right-4 sm:right-6 bottom-[max(1rem,env(safe-area-inset-bottom))] sm:bottom-6 z-40 flex items-center gap-2">
+    <div
+      className={`fixed right-4 sm:right-6 z-40 flex items-center gap-2 transition-[bottom] duration-300 ${
+        raised ? 'bottom-[calc(7.5rem+env(safe-area-inset-bottom))]' : 'bottom-[max(1rem,env(safe-area-inset-bottom))] sm:bottom-6'
+      }`}
+    >
       <AnimatePresence>
         {hint && (
           <motion.span

@@ -80,6 +80,78 @@ const ROWS: [string, string, string, Religion][] = [
   ['E10', 'Naadham & Rishi', 'https://velora-demo-e6.velorain.workers.dev', 'Hindu'],
 ];
 
+/** Best sellers: the designs real clients picked most. Shown with a 🔥 Bestseller badge. */
+export const BESTSELLERS = ['A4', 'A2', 'A7', 'B1', 'B3', 'D4', 'E1'];
+
+/** Style & region filter chips on /templates (Nikah is added automatically to every Muslim design). */
+export const STYLE_TAGS = [
+  'Kerala', 'Tamil', 'Telugu', 'North Indian', 'Bengali-style', 'Nikah', 'Engagement', 'Reception',
+] as const;
+export type StyleTag = (typeof STYLE_TAGS)[number];
+
+// Taken from each demo: its city / language, its events, and its look (Bengali-style = red & gold traditional looks).
+const TAGS: Record<string, StyleTag[]> = {
+  A1: ['Kerala', 'Reception'],
+  A2: ['Kerala'],
+  A3: ['North Indian', 'Bengali-style'],
+  A4: ['Kerala', 'Tamil', 'Bengali-style', 'Reception'],
+  A5: ['North Indian'],
+  A6: ['Kerala', 'Engagement'],
+  A7: ['Tamil', 'Reception'],
+  A9: ['Kerala'],
+  A10: ['Kerala', 'Engagement'],
+  A11: ['Telugu'],
+  A12: ['Kerala', 'Reception'],
+  A13: ['Kerala', 'Reception'],
+  B1: ['Kerala', 'Reception'],
+  B2: ['North Indian'],
+  B3: ['Kerala'],
+  B4: ['Kerala', 'Reception'],
+  B5: ['North Indian'],
+  B6: ['Kerala', 'Reception'],
+  B7: ['Kerala', 'Reception'],
+  B8: ['North Indian', 'Reception'],
+  B9: ['Kerala'],
+  B10: ['Kerala'],
+  B11: ['North Indian'],
+  B12: ['Kerala', 'Reception'],
+  B13: ['North Indian', 'Engagement'],
+  B14: ['Bengali-style', 'Reception'],
+  C1: ['Reception'],
+  C2: ['North Indian', 'Reception'],
+  C3: ['Kerala'],
+  C4: ['Reception'],
+  C5: ['Telugu', 'Reception'],
+  C6: ['Telugu'],
+  C7: ['Kerala', 'Reception'],
+  C8: ['North Indian'],
+  C9: ['Kerala', 'Reception'],
+  C10: ['Tamil', 'Reception'],
+  C11: ['Tamil'],
+  C12: ['Kerala'],
+  C13: ['Tamil', 'Engagement', 'Reception'],
+  C14: ['Kerala', 'Reception'],
+  D1: ['Kerala'],
+  D2: ['North Indian', 'Bengali-style', 'Reception'],
+  D3: ['Kerala'],
+  D4: ['Kerala', 'Bengali-style', 'Reception'],
+  D6: ['Reception'],
+  D7: ['Tamil', 'Reception'],
+  D8: [],
+  D9: ['North Indian', 'Engagement', 'Reception'],
+  D10: ['North Indian', 'Bengali-style', 'Reception'],
+  D11: ['Reception'],
+  E1: ['Telugu', 'Reception'],
+  E2: ['North Indian'],
+  E3: ['Telugu', 'Reception'],
+  E4: ['Tamil', 'Engagement'],
+  E5: ['North Indian', 'Bengali-style'],
+  E6: ['Kerala', 'Reception'],
+  E7: ['Tamil'],
+  E8: ['Kerala', 'Bengali-style', 'Reception'],
+  E10: ['Kerala', 'Reception'],
+};
+
 const RELIGION_CATEGORY: Record<Religion, TemplateCategory> = {
   Hindu: 'Hindu Wedding',
   Muslim: 'Muslim Wedding',
@@ -111,6 +183,8 @@ export const INITIAL_TEMPLATES: WeddingTemplate[] = ROWS.map(([id, name, liveUrl
     category: [RELIGION_CATEGORY[religion]],
     demoUrl,
     features: [],
+    isPopular: BESTSELLERS.includes(id),
+    tags: [...(TAGS[id] ?? []), ...(religion === 'Muslim' ? (['Nikah'] as StyleTag[]) : [])],
   };
 });
 

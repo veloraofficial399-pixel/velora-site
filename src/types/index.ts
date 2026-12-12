@@ -24,7 +24,8 @@ export interface WeddingTemplate {
   description?: string;
   demoUrl: string;
   coverImage?: string;
-  isPopular?: boolean;
+  isPopular?: boolean; // 🔥 Bestseller badge
+  tags?: string[]; // style & region filter chips (Kerala, Nikah, Reception…)
   isFeatured?: boolean;
   isNew?: boolean;
   features: string[];

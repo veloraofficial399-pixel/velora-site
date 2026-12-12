@@ -187,7 +187,11 @@ export const Hero: React.FC<HeroProps> = ({
               </div>
               <div className="flex items-center gap-2">
                 <Check className="w-3.5 h-3.5 text-[#C6A16B]" />
-                <span>30+ Live Collections</span>
+                <span>500+ Happy Customers</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Check className="w-3.5 h-3.5 text-[#C6A16B]" />
+                <span>{templates.length} Live Designs</span>
               </div>
             </motion.div>
 

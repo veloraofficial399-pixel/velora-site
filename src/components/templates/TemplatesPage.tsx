@@ -1,9 +1,10 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Search, MessageCircle, X, ArrowLeft, ChevronDown, Share2, Check } from 'lucide-react';
+import { Search, MessageCircle, X, ArrowLeft, ChevronDown, Share2, Check, Heart, Send, Star } from 'lucide-react';
 import { useStore } from '../../context/StoreContext';
 import { Religion, WeddingTemplate } from '../../types';
-import { COLLECTIONS, formatPrice, sortFeaturedMix } from '../../data/templates';
+import { COLLECTIONS, STYLE_TAGS, StyleTag, formatPrice, sortFeaturedMix } from '../../data/templates';
+import { useShortlist } from '../../hooks/useShortlist';
 import { navigate } from '../../lib/router';
 import { BrandLogo } from '../common/BrandLogo';
 import { LiveStoryCard } from './LiveStoryCard';
@@ -38,7 +39,9 @@ export const TemplatesPage: React.FC<TemplatesPageProps> = ({ openCode }) => {
   const { templates, getWhatsAppLink } = useStore();
   const [price, setPrice] = useState<number | null>(null);
   const [religion, setReligion] = useState<ReligionFilter | null>(null);
+  const [style, setStyle] = useState<StyleTag | null>(null);
   const [query, setQuery] = useState('');
+  const shortlist = useShortlist();
   const [sort, setSort] = useState<SortMode>('best');
   const [scrolled, setScrolled] = useState(false);
   const [showWelcome, setShowWelcome] = useState(false);
@@ -73,15 +76,16 @@ export const TemplatesPage: React.FC<TemplatesPageProps> = ({ openCode }) => {
     const filtered = templates.filter((t) => {
       if (price !== null && t.price !== price) return false;
       if (religion && religion !== 'Others' && t.religion !== religion && t.religion !== 'Universal') return false;
+      if (style && !t.tags?.includes(style)) return false;
       if (!q) return true;
-      return [t.id, t.name, t.religion ?? '', t.collectionName, String(t.price)].some((s) =>
+      return [t.id, t.name, t.religion ?? '', t.collectionName, String(t.price), ...(t.tags ?? [])].some((s) =>
         s.toLowerCase().includes(q)
       );
     });
     if (sort === 'best') return sortFeaturedMix(filtered);
     const dir = sort === 'price-asc' ? 1 : -1;
     return sortFeaturedMix(filtered).sort((a, b) => dir * (a.price - b.price));
-  }, [templates, price, religion, query, sort]);
+  }, [templates, price, religion, style, query, sort]);
 
   const openTemplate = templates.find((t) => t.id === openCode) ?? null;
   // Browse within the visible list; fall back to the full list if the open design is filtered out.
@@ -116,10 +120,19 @@ export const TemplatesPage: React.FC<TemplatesPageProps> = ({ openCode }) => {
     }
   };
 
-  const hasFilters = price !== null || religion !== null || query !== '' || sort !== 'best';
+  const shortlistMessage = (intro: string) => {
+    const lines = shortlist.list
+      .map((code) => templates.find((t) => t.id === code))
+      .filter(Boolean)
+      .map((t) => `❤️ *${t!.id}* – ${formatPrice(t!.price)}\n${window.location.origin}/templates/${t!.id}`);
+    return `${intro}\n\n${lines.join('\n\n')}`;
+  };
+
+  const hasFilters = price !== null || religion !== null || style !== null || query !== '' || sort !== 'best';
   const clearFilters = () => {
     setPrice(null);
     setReligion(null);
+    setStyle(null);
     setQuery('');
     setSort('best');
   };
@@ -144,12 +157,16 @@ export const TemplatesPage: React.FC<TemplatesPageProps> = ({ openCode }) => {
         </div>
       </header>
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 pt-4 sm:pt-8 pb-16">
+      <main className={`max-w-7xl mx-auto px-4 sm:px-6 pt-4 sm:pt-8 ${shortlist.list.length ? 'pb-40' : 'pb-16'}`}>
         {/* Title */}
         <div className="mb-3 sm:mb-6 sm:text-center">
           <h1 className="font-serif text-2xl sm:text-4xl text-[#34251D] leading-tight">Choose your wedding invitation</h1>
           <p className="text-xs sm:text-sm text-[#7E6F64] mt-1">
             {templates.length} live designs · tap any design to see it full screen
+          </p>
+          <p className="inline-flex items-center gap-1.5 mt-2 px-3 py-1 rounded-full bg-white border border-[#C6A16B]/30 text-[11px] sm:text-xs text-[#34251D] shadow-sm">
+            <Star className="w-3.5 h-3.5 fill-[#C6A16B] text-[#C6A16B]" aria-hidden="true" />
+            Trusted by <strong className="font-semibold">500+ happy couples</strong>
           </p>
         </div>
 
@@ -162,7 +179,7 @@ export const TemplatesPage: React.FC<TemplatesPageProps> = ({ openCode }) => {
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search code (e.g. B3), religion…"
+                placeholder="Search code, Kerala, Nikah…"
                 aria-label="Search designs"
                 className="w-full pl-9 pr-3 py-2 rounded-full text-sm bg-white border border-[#C6A16B]/30 text-[#34251D] placeholder:text-[#7E6F64]/70 focus:outline-none focus:ring-1 focus:ring-[#C6A16B]"
               />
@@ -202,6 +219,23 @@ export const TemplatesPage: React.FC<TemplatesPageProps> = ({ openCode }) => {
                 className={chip(religion === r)}
               >
                 {r}
+              </button>
+            ))}
+          </div>
+
+          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 sm:justify-center">
+            <button type="button" onClick={() => setStyle(null)} className={chip(style === null)} aria-pressed={style === null}>
+              All styles
+            </button>
+            {STYLE_TAGS.map((tag) => (
+              <button
+                key={tag}
+                type="button"
+                onClick={() => setStyle(style === tag ? null : tag)}
+                className={chip(style === tag)}
+                aria-pressed={style === tag}
+              >
+                {tag}
               </button>
             ))}
           </div>
@@ -271,7 +305,7 @@ export const TemplatesPage: React.FC<TemplatesPageProps> = ({ openCode }) => {
       {/* First-visit hint: there are more designs below */}
       {/* "More below" hint: no pill, just a soft fade with text and a flowing arrow */}
       <AnimatePresence>
-        {!scrolled && !openTemplate && visible.length > 4 && (
+        {!scrolled && !openTemplate && visible.length > 4 && shortlist.list.length === 0 && (
           <motion.button
             type="button"
             initial={{ opacity: 0 }}
@@ -312,7 +346,56 @@ export const TemplatesPage: React.FC<TemplatesPageProps> = ({ openCode }) => {
       )}
 
       {/* WhatsApp chat button (hidden in the full-screen view, which has its own Book button) */}
-      {!openTemplate && <TemplatesWhatsApp />}
+      {!openTemplate && <TemplatesWhatsApp raised={shortlist.list.length > 0} />}
+
+      {/* ❤️ Shortlist bar: send the liked designs to family, or book them with VELORA */}
+      <AnimatePresence>
+        {!openTemplate && shortlist.list.length > 0 && (
+          <motion.div
+            initial={{ y: '100%' }}
+            animate={{ y: 0 }}
+            exit={{ y: '100%' }}
+            transition={{ type: 'spring', damping: 26, stiffness: 280 }}
+            className="fixed inset-x-0 bottom-0 z-40 bg-[#231812] text-[#F8F3EC] border-t border-[#C6A16B]/40 shadow-[0_-8px_24px_rgba(0,0,0,0.25)] px-4 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
+          >
+            <div className="max-w-3xl mx-auto">
+              <div className="flex items-center gap-2 mb-2">
+                <Heart className="w-4 h-4 shrink-0 fill-[#E0245E] text-[#E0245E]" aria-hidden="true" />
+                <p className="text-sm font-semibold whitespace-nowrap">My shortlist ({shortlist.list.length})</p>
+                <p className="flex-1 min-w-0 truncate text-xs text-[#E4C78F]">{shortlist.list.join(' · ')}</p>
+                <button
+                  type="button"
+                  onClick={shortlist.clear}
+                  className="shrink-0 p-1 rounded-full text-[#EFE5D8]/70 hover:text-white"
+                  aria-label="Clear shortlist"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+              <div className="grid grid-cols-2 gap-2">
+                <a
+                  href={`https://wa.me/?text=${encodeURIComponent(shortlistMessage('We like these VELORA wedding invitation designs 💍'))}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-1.5 py-2.5 rounded-full border border-[#C6A16B]/60 text-[#E4C78F] text-xs font-semibold uppercase tracking-wider"
+                >
+                  <Send className="w-3.5 h-3.5" />
+                  Send to family
+                </a>
+                <a
+                  href={getWhatsAppLink(shortlistMessage("Hi VELORA! 👋 We've shortlisted these designs for our wedding invitation 💍"))}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-1.5 py-2.5 rounded-full bg-gradient-to-r from-[#D9B97F] to-[#C6A16B] text-[#231812] text-xs font-bold uppercase tracking-wider"
+                >
+                  <MessageCircle className="w-3.5 h-3.5" />
+                  Book with Velora
+                </a>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {openTemplate && (
         <TemplateFullscreen template={openTemplate} list={browseList} onChange={change} onClose={close} />
