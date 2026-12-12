@@ -1,0 +1,356 @@
+[
+ {
+  "code": "A1",
+  "name": "Afreen & Sameer",
+  "demo": "velora-demo-a1.pages.dev",
+  "repo": "github.com/veloraofficial399-pixel/velora-demo-a1"
+ },
+ {
+  "code": "A2",
+  "name": "Adil & Rinsha",
+  "demo": "velora-demo-n01.velorain.workers.dev",
+  "repo": "github.com/veloraofficial399-pixel/velora-demo-n01"
+ },
+ {
+  "code": "A3",
+  "name": "Ishani & Kabir",
+  "demo": "velora-demo-n25.velorain.workers.dev",
+  "repo": "github.com/veloraofficial399-pixel/velora-demo-n25"
+ },
+ {
+  "code": "A4",
+  "name": "Vishnu & Lakshmi",
+  "demo": "velora-demo-a2.pages.dev",
+  "repo": "github.com/veloraofficial399-pixel/velora-demo-a2"
+ },
+ {
+  "code": "A5",
+  "name": "Arham & Sehar",
+  "demo": "velora-demo-n19.velorain.workers.dev",
+  "repo": "github.com/veloraofficial399-pixel/velora-demo-n19"
+ },
+ {
+  "code": "A6",
+  "name": "Ameen & Nida",
+  "demo": "velora-demo-n09.velorain.workers.dev",
+  "repo": "github.com/veloraofficial399-pixel/velora-demo-n09"
+ },
+ {
+  "code": "A7",
+  "name": "Karthik & Nandhini",
+  "demo": "velora-demo-a3.pages.dev",
+  "repo": "github.com/veloraofficial399-pixel/velora-demo-a3"
+ },
+ {
+  "code": "A9",
+  "name": "Adnan & Hanan",
+  "demo": "velora-demo-n07.velorain.workers.dev",
+  "repo": "github.com/veloraofficial399-pixel/velora-demo-n07"
+ },
+ {
+  "code": "A10",
+  "name": "Divya & Nikhil",
+  "demo": "velora-demo-a4.pages.dev",
+  "repo": "github.com/veloraofficial399-pixel/velora-demo-a4"
+ },
+ {
+  "code": "A11",
+  "name": "Tariq & Mahnoor",
+  "demo": "velora-demo-n29.velorain.workers.dev",
+  "repo": "github.com/veloraofficial399-pixel/velora-demo-n29"
+ },
+ {
+  "code": "A12",
+  "name": "Fahad & Hiba",
+  "demo": "velora-demo-a5.pages.dev",
+  "repo": "github.com/veloraofficial399-pixel/velora-demo-a5"
+ },
+ {
+  "code": "A13",
+  "name": "Aparna & Abhijith",
+  "demo": "velora-demo-a6.velorain.workers.dev",
+  "repo": "github.com/veloraofficial399-pixel/velora-demo-a6"
+ },
+ {
+  "code": "B1",
+  "name": "Umesh & Neethu",
+  "demo": "velora-demo-b1.pages.dev",
+  "repo": "github.com/veloraofficial399-pixel/velora-demo-b1"
+ },
+ {
+  "code": "B2",
+  "name": "Junaid & Hafsa",
+  "demo": "velora-demo-n30.velorain.workers.dev",
+  "repo": "github.com/veloraofficial399-pixel/velora-demo-n30"
+ },
+ {
+  "code": "B3",
+  "name": "Basil & Sana",
+  "demo": "velora-demo-n05.velorain.workers.dev",
+  "repo": "github.com/veloraofficial399-pixel/velora-demo-n05"
+ },
+ {
+  "code": "B4",
+  "name": "Askar & Nasiba",
+  "demo": "velora-demo-b2.pages.dev",
+  "repo": "github.com/veloraofficial399-pixel/velora-demo-b2"
+ },
+ {
+  "code": "B5",
+  "name": "Saqib & Huma",
+  "demo": "velora-demo-n28.velorain.workers.dev",
+  "repo": "github.com/veloraofficial399-pixel/velora-demo-n28"
+ },
+ {
+  "code": "B6",
+  "name": "Meera & Rahul",
+  "demo": "velora-demo-n18.velorain.workers.dev",
+  "repo": "github.com/veloraofficial399-pixel/velora-demo-n18"
+ },
+ {
+  "code": "B7",
+  "name": "Najiya & Faiz",
+  "demo": "velora-demo-n12.velorain.workers.dev",
+  "repo": "github.com/veloraofficial399-pixel/velora-demo-n12"
+ },
+ {
+  "code": "B8",
+  "name": "Sameera & Owais",
+  "demo": "velora-demo-n22.velorain.workers.dev",
+  "repo": "github.com/veloraofficial399-pixel/velora-demo-n22"
+ },
+ {
+  "code": "B9",
+  "name": "Sreerag & Anagha",
+  "demo": "velora-demo-n17.velorain.workers.dev",
+  "repo": "github.com/veloraofficial399-pixel/velora-demo-n17"
+ },
+ {
+  "code": "B10",
+  "name": "Joel & Annie",
+  "demo": "velora-demo-b3.pages.dev",
+  "repo": "github.com/veloraofficial399-pixel/velora-demo-b3"
+ },
+ {
+  "code": "B11",
+  "name": "Rumaisa & Ehsan",
+  "demo": "velora-demo-n24.velorain.workers.dev",
+  "repo": "github.com/veloraofficial399-pixel/velora-demo-n24"
+ },
+ {
+  "code": "B12",
+  "name": "Sahla & Shihabudheen",
+  "demo": "velora-demo-b4.velorain.workers.dev",
+  "repo": "github.com/veloraofficial399-pixel/velora-demo-b4"
+ },
+ {
+  "code": "B13",
+  "name": "Vikram & Ishita",
+  "demo": "velora-demo-b5.pages.dev",
+  "repo": "github.com/veloraofficial399-pixel/velora-demo-b5"
+ },
+ {
+  "code": "B14",
+  "name": "Pranjal & Ananya",
+  "demo": "velora-demo-b6.pages.dev",
+  "repo": "github.com/veloraofficial399-pixel/velora-demo-b6"
+ },
+ {
+  "code": "C1",
+  "name": "Varun & Devika",
+  "demo": "velora-demo-n02.velorain.workers.dev",
+  "repo": "github.com/veloraofficial399-pixel/velora-demo-n02"
+ },
+ {
+  "code": "C2",
+  "name": "Inaya & Faizan",
+  "demo": "velora-demo-n23.velorain.workers.dev",
+  "repo": "github.com/veloraofficial399-pixel/velora-demo-n23"
+ },
+ {
+  "code": "C3",
+  "name": "Jacob & Sneha",
+  "demo": "velora-demo-c1.pages.dev",
+  "repo": "github.com/veloraofficial399-pixel/velora-demo-c1"
+ },
+ {
+  "code": "C4",
+  "name": "Pradeep & Sahana",
+  "demo": "velora-demo-n11.velorain.workers.dev",
+  "repo": "github.com/veloraofficial399-pixel/velora-demo-n11"
+ },
+ {
+  "code": "C5",
+  "name": "Alisha & Zubair",
+  "demo": "velora-demo-n27.velorain.workers.dev",
+  "repo": "github.com/veloraofficial399-pixel/velora-demo-n27"
+ },
+ {
+  "code": "C6",
+  "name": "Rida & Zayan",
+  "demo": "velora-demo-n14.velorain.workers.dev",
+  "repo": "github.com/veloraofficial399-pixel/velora-demo-n14"
+ },
+ {
+  "code": "C7",
+  "name": "Bestin & Mareena",
+  "demo": "velora-demo-c2.pages.dev",
+  "repo": "github.com/veloraofficial399-pixel/velora-demo-c2"
+ },
+ {
+  "code": "C8",
+  "name": "Aryan & Tanvi",
+  "demo": "velora-demo-n31.velorain.workers.dev",
+  "repo": "github.com/veloraofficial399-pixel/velora-demo-n31"
+ },
+ {
+  "code": "C9",
+  "name": "Nibin & Asha",
+  "demo": "velora-demo-c3.pages.dev",
+  "repo": "github.com/veloraofficial399-pixel/velora-demo-c3"
+ },
+ {
+  "code": "C10",
+  "name": "Zainab & Sadiq",
+  "demo": "velora-demo-n16.velorain.workers.dev",
+  "repo": "github.com/veloraofficial399-pixel/velora-demo-n16"
+ },
+ {
+  "code": "C11",
+  "name": "Vigneshwar & Nithyasri",
+  "demo": "velora-demo-c4.velorain.workers.dev",
+  "repo": "github.com/veloraofficial399-pixel/velora-demo-c4"
+ },
+ {
+  "code": "C12",
+  "name": "Gokul & Greeshma",
+  "demo": "velora-demo-c5.pages.dev",
+  "repo": "github.com/veloraofficial399-pixel/velora-demo-c5"
+ },
+ {
+  "code": "C13",
+  "name": "Karthikeyan & Harini",
+  "demo": "velora-demo-c6.pages.dev",
+  "repo": "github.com/veloraofficial399-pixel/velora-demo-c6"
+ },
+ {
+  "code": "C14",
+  "name": "Nafeesa & Sofian",
+  "demo": "velora-demo-e5.velorain.workers.dev",
+  "repo": "github.com/veloraofficial399-pixel/velora-demo-e5"
+ },
+ {
+  "code": "D1",
+  "name": "Abhiram & Kaveri",
+  "demo": "velora-demo-n10.velorain.workers.dev",
+  "repo": "github.com/veloraofficial399-pixel/velora-demo-n10"
+ },
+ {
+  "code": "D2",
+  "name": "Aditi & Vihaan",
+  "demo": "velora-demo-n26.velorain.workers.dev",
+  "repo": "github.com/veloraofficial399-pixel/velora-demo-n26"
+ },
+ {
+  "code": "D3",
+  "name": "Arshad & Shifna",
+  "demo": "velora-demo-d1.pages.dev",
+  "repo": "github.com/veloraofficial399-pixel/velora-demo-d1"
+ },
+ {
+  "code": "D4",
+  "name": "Sanjay & Athira",
+  "demo": "velora-demo-n03.velorain.workers.dev",
+  "repo": "github.com/veloraofficial399-pixel/velora-demo-n03"
+ },
+ {
+  "code": "D6",
+  "name": "Ayesha & Sajjad",
+  "demo": "velora-demo-d2.velorain.workers.dev",
+  "repo": "github.com/veloraofficial399-pixel/velora-demo-d2"
+ },
+ {
+  "code": "D7",
+  "name": "Aarav & Ananya",
+  "demo": "velora-demo-d3.pages.dev",
+  "repo": "github.com/veloraofficial399-pixel/velora-demo-d3"
+ },
+ {
+  "code": "D8",
+  "name": "Imran & Mehnaz",
+  "demo": "velora-demo-d4.pages.dev",
+  "repo": "github.com/veloraofficial399-pixel/velora-demo-d4"
+ },
+ {
+  "code": "D9",
+  "name": "Rohit & Ritika",
+  "demo": "velora-demo-d5.pages.dev",
+  "repo": "github.com/veloraofficial399-pixel/velora-demo-d5"
+ },
+ {
+  "code": "D10",
+  "name": "Rohit & Tania",
+  "demo": "velora-demo-d6.velorain.workers.dev",
+  "repo": "github.com/veloraofficial399-pixel/velora-demo-d6"
+ },
+ {
+  "code": "D11",
+  "name": "Rayan & Mehreen",
+  "demo": "velora-demo-n08.velorain.workers.dev",
+  "repo": "github.com/veloraofficial399-pixel/velora-demo-n08"
+ },
+ {
+  "code": "E1",
+  "name": "Farhan & Aaliya",
+  "demo": "velora-demo-n04.velorain.workers.dev",
+  "repo": "github.com/veloraofficial399-pixel/velora-demo-n04"
+ },
+ {
+  "code": "E2",
+  "name": "Areeba & Saad",
+  "demo": "velora-demo-n20.velorain.workers.dev",
+  "repo": "github.com/veloraofficial399-pixel/velora-demo-n20"
+ },
+ {
+  "code": "E3",
+  "name": "Anisa & Zahid",
+  "demo": "velora-demo-n15.velorain.workers.dev",
+  "repo": "github.com/veloraofficial399-pixel/velora-demo-n15"
+ },
+ {
+  "code": "E4",
+  "name": "Siddharth & Lakshmi Priya",
+  "demo": "velora-demo-e1.pages.dev",
+  "repo": "github.com/veloraofficial399-pixel/velora-demo-e1"
+ },
+ {
+  "code": "E5",
+  "name": "Daksh & Avni",
+  "demo": "velora-demo-n06.velorain.workers.dev",
+  "repo": "github.com/veloraofficial399-pixel/velora-demo-n06"
+ },
+ {
+  "code": "E6",
+  "name": "Nithin & Daya",
+  "demo": "velora-demo-e2.velorain.workers.dev",
+  "repo": "github.com/veloraofficial399-pixel/velora-demo-e2"
+ },
+ {
+  "code": "E7",
+  "name": "Kumaran & Thanusha",
+  "demo": "velora-demo-e3.velorain.workers.dev",
+  "repo": "github.com/veloraofficial399-pixel/velora-demo-e3"
+ },
+ {
+  "code": "E8",
+  "name": "Akash & Sukanya",
+  "demo": "velora-demo-e4.velorain.workers.dev",
+  "repo": "github.com/veloraofficial399-pixel/velora-demo-e4"
+ },
+ {
+  "code": "E10",
+  "name": "Naadham & Rishi",
+  "demo": "velora-demo-e6.velorain.workers.dev",
+  "repo": "github.com/veloraofficial399-pixel/velora-demo-e6"
+ }
+]
