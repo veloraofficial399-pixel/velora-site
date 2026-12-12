@@ -56,6 +56,7 @@ const ROWS: [string, string, string, Religion][] = [
   ['C11', 'Vigneshwar & Nithyasri', 'https://velora-demo-c4.velorain.workers.dev', 'Hindu'],
   ['C12', 'Gokul & Greeshma', 'https://velora-demo-c5.pages.dev', 'Hindu'],
   ['C13', 'Karthikeyan & Harini', 'https://velora-demo-c6.pages.dev', 'Hindu'],
+  ['C14', 'Nafeesa & Sofian', 'https://velora-demo-e5.velorain.workers.dev', 'Muslim'],
 
   ['D1', 'Abhiram & Kaveri', 'https://velora-demo-n10.velorain.workers.dev', 'Hindu'],
   ['D2', 'Aditi & Vihaan', 'https://velora-demo-n26.velorain.workers.dev', 'Hindu'],
@@ -76,7 +77,6 @@ const ROWS: [string, string, string, Religion][] = [
   ['E6', 'Nithin & Daya', 'https://velora-demo-e2.velorain.workers.dev', 'Christian'],
   ['E7', 'Kumaran & Thanusha', 'https://velora-demo-e3.velorain.workers.dev', 'Hindu'],
   ['E8', 'Akash & Sukanya', 'https://velora-demo-e4.velorain.workers.dev', 'Hindu'],
-  ['E9', 'Nafeesa & Sofian', 'https://velora-demo-e5.velorain.workers.dev', 'Muslim'],
   ['E10', 'Naadham & Rishi', 'https://velora-demo-e6.velorain.workers.dev', 'Hindu'],
 ];
 
@@ -130,10 +130,12 @@ export const getRank = (t: WeddingTemplate): number => {
 export const OPENING_COUNT = 6; // how many affordable designs come first
 export const AFFORDABLE_ORDER = [
   'A3', 'B1', 'C1', 'A4', 'B3', 'C2',
-  'A2', 'B2', 'C8', 'A7', 'B5', 'C5',
-  'A5', 'B8', 'C3', 'A11', 'B11', 'C4',
+  'C6', 'C14', 'B2', 'C8', 'A7', 'B5',
+  'C5', 'A5', 'B8', 'C3', 'A11', 'B11', 'C4',
 ];
 export const PREMIUM_ORDER = ['D1', 'E1', 'D4', 'E2', 'D2', 'E5', 'D10', 'E8'];
+/** Always listed last, in this order. */
+export const BOTTOM_ORDER = ['A2', 'B4'];
 
 const isPremium = (t: WeddingTemplate) => t.collection === 'D' || t.collection === 'E';
 const byPriority = (list: string[]) => (a: WeddingTemplate, b: WeddingTemplate) => {
@@ -143,8 +145,10 @@ const byPriority = (list: string[]) => (a: WeddingTemplate, b: WeddingTemplate) 
 };
 
 export const sortFeaturedMix = (templates: WeddingTemplate[]): WeddingTemplate[] => {
-  const low = templates.filter((t) => !isPremium(t)).sort(byPriority(AFFORDABLE_ORDER));
-  const high = templates.filter(isPremium).sort(byPriority(PREMIUM_ORDER));
+  const bottom = BOTTOM_ORDER.map((c) => templates.find((t) => t.id === c)).filter(Boolean) as WeddingTemplate[];
+  const rest = templates.filter((t) => !BOTTOM_ORDER.includes(t.id));
+  const low = rest.filter((t) => !isPremium(t)).sort(byPriority(AFFORDABLE_ORDER));
+  const high = rest.filter(isPremium).sort(byPriority(PREMIUM_ORDER));
   const out = low.splice(0, OPENING_COUNT);
   // spread the premium designs evenly over the rest of the list
   const total = low.length + high.length;
@@ -153,7 +157,7 @@ export const sortFeaturedMix = (templates: WeddingTemplate[]): WeddingTemplate[]
     const wantPremium = high.length && (!low.length || (placed + 1) * total <= (i + 1) * (placed + high.length) && out.length > 0 && !isPremium(out[out.length - 1]));
     if (wantPremium) { out.push(high.shift()!); placed++; } else out.push(low.shift()!);
   }
-  return out;
+  return [...out, ...bottom];
 };
 
 export const formatPrice = (price: number) => `₹${price.toLocaleString('en-IN')}`;

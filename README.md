@@ -77,6 +77,7 @@ VELORA features 59 fully interactive wedding website templates with live demos:
 - **C11. Vigneshwar & Nithyasri**: [https://velora-demo-c4.velorain.workers.dev](https://velora-demo-c4.velorain.workers.dev) *(Hindu Wedding)*
 - **C12. Gokul & Greeshma**: [https://velora-demo-c5.pages.dev](https://velora-demo-c5.pages.dev) *(Hindu Wedding)*
 - **C13. Karthikeyan & Harini**: [https://velora-demo-c6.pages.dev](https://velora-demo-c6.pages.dev) *(Hindu Wedding)*
+- **C14. Nafeesa & Sofian**: [https://velora-demo-e5.velorain.workers.dev](https://velora-demo-e5.velorain.workers.dev) *(Muslim Wedding)*
 
 ### 💎 Collection D – ₹1,499 (Luxury Haute)
 - **D1. Abhiram & Kaveri**: [https://velora-demo-n10.velorain.workers.dev](https://velora-demo-n10.velorain.workers.dev) *(Hindu Wedding)*
@@ -99,7 +100,6 @@ VELORA features 59 fully interactive wedding website templates with live demos:
 - **E6. Nithin & Daya**: [https://velora-demo-e2.velorain.workers.dev](https://velora-demo-e2.velorain.workers.dev) *(Christian Wedding)*
 - **E7. Kumaran & Thanusha**: [https://velora-demo-e3.velorain.workers.dev](https://velora-demo-e3.velorain.workers.dev) *(Hindu Wedding)*
 - **E8. Akash & Sukanya**: [https://velora-demo-e4.velorain.workers.dev](https://velora-demo-e4.velorain.workers.dev) *(Hindu Wedding)*
-- **E9. Nafeesa & Sofian**: [https://velora-demo-e5.velorain.workers.dev](https://velora-demo-e5.velorain.workers.dev) *(Muslim Wedding)*
 - **E10. Naadham & Rishi**: [https://velora-demo-e6.velorain.workers.dev](https://velora-demo-e6.velorain.workers.dev) *(Hindu Wedding)*
 
 ---
