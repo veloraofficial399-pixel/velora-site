@@ -121,29 +121,39 @@ export const getRank = (t: WeddingTemplate): number => {
 };
 
 /**
- * Shop-window order: these designs are shown first, in this order (one per price per row:
- * A, B, C, D, E). Best sellers and the most striking designs lead, so the first screen sells.
- * Change the order here; codes not listed follow in the "best mix" order below.
+ * Shop-window order (display only, codes unchanged).
+ * The first screen shows only affordable designs (₹499–₹999): the best sellers and most striking ones lead,
+ * so visitors don't leave on price. After that the premium designs (₹1,499 / ₹1,999) are spread evenly
+ * through the list, never two in a row. Edit the two priority lists to reorder; unlisted codes follow
+ * in "best mix" rank order (A1, B1, C1, A2, B2, …).
  */
-export const FEATURED_ORDER = [
-  'A3', 'B1', 'C1', 'D1', 'E1',
-  'A4', 'B3', 'C2', 'D4', 'E2',
-  'A2', 'B2', 'C8', 'D2', 'E5',
-  'A7', 'B5', 'C5', 'D10', 'E8',
+export const OPENING_COUNT = 6; // how many affordable designs come first
+export const AFFORDABLE_ORDER = [
+  'A3', 'B1', 'C1', 'A4', 'B3', 'C2',
+  'A2', 'B2', 'C8', 'A7', 'B5', 'C5',
+  'A5', 'B8', 'C3', 'A11', 'B11', 'C4',
 ];
+export const PREMIUM_ORDER = ['D1', 'E1', 'D4', 'E2', 'D2', 'E5', 'D10', 'E8'];
 
-/**
- * "Best mix" order: FEATURED_ORDER first, then each plan's #1 design, then each plan's #2, and so on
- * (A1, B1, C1, D1, E1, A2, B2, …), so the first screen shows the best of every price.
- */
+const isPremium = (t: WeddingTemplate) => t.collection === 'D' || t.collection === 'E';
+const byPriority = (list: string[]) => (a: WeddingTemplate, b: WeddingTemplate) => {
+  const pa = list.indexOf(a.id), pb = list.indexOf(b.id);
+  return (pa < 0 ? list.length : pa) - (pb < 0 ? list.length : pb)
+    || getRank(a) - getRank(b) || a.collection.localeCompare(b.collection);
+};
+
 export const sortFeaturedMix = (templates: WeddingTemplate[]): WeddingTemplate[] => {
-  const pos = (t: WeddingTemplate) => {
-    const i = FEATURED_ORDER.indexOf(t.id);
-    return i < 0 ? FEATURED_ORDER.length : i;
-  };
-  return [...templates].sort(
-    (a, b) => pos(a) - pos(b) || getRank(a) - getRank(b) || a.collection.localeCompare(b.collection)
-  );
+  const low = templates.filter((t) => !isPremium(t)).sort(byPriority(AFFORDABLE_ORDER));
+  const high = templates.filter(isPremium).sort(byPriority(PREMIUM_ORDER));
+  const out = low.splice(0, OPENING_COUNT);
+  // spread the premium designs evenly over the rest of the list
+  const total = low.length + high.length;
+  let placed = 0;
+  for (let i = 0; i < total; i++) {
+    const wantPremium = high.length && (!low.length || (placed + 1) * total <= (i + 1) * (placed + high.length) && out.length > 0 && !isPremium(out[out.length - 1]));
+    if (wantPremium) { out.push(high.shift()!); placed++; } else out.push(low.shift()!);
+  }
+  return out;
 };
 
 export const formatPrice = (price: number) => `₹${price.toLocaleString('en-IN')}`;
