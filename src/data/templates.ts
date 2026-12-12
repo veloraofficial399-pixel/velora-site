@@ -203,8 +203,8 @@ export const getRank = (t: WeddingTemplate): number => {
  */
 export const OPENING_COUNT = 6; // how many affordable designs come first
 export const AFFORDABLE_ORDER = [
-  'A3', 'B1', 'C1', 'A4', 'B3', 'C2',
-  'C6', 'C14', 'B2', 'C8', 'A7', 'B5',
+  'A3', 'B1', 'C6', 'A4', 'B3', 'C2',
+  'C1', 'C14', 'B2', 'C8', 'A7', 'B5',
   'C5', 'A5', 'B8', 'C3', 'A11', 'B11', 'C4',
 ];
 export const PREMIUM_ORDER = ['D1', 'E1', 'D4', 'E2', 'D2', 'E5', 'D10', 'E8'];
