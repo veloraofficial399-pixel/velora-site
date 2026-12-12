@@ -31,7 +31,7 @@ A bespoke, luxurious, and fully responsive web platform built for **VELORA** —
 
 ## 🌐 Live Wedding Template Collections
 
-VELORA features 61 fully interactive wedding website templates with live demos:
+VELORA features 59 fully interactive wedding website templates with live demos:
 
 ### 💎 Collection A – ₹499 (Starter)
 - **A1. Afreen & Sameer**: [https://velora-demo-a1.pages.dev](https://velora-demo-a1.pages.dev) *(Muslim Wedding)*
@@ -41,7 +41,6 @@ VELORA features 61 fully interactive wedding website templates with live demos:
 - **A5. Arham & Sehar**: [https://velora-demo-n19.velorain.workers.dev](https://velora-demo-n19.velorain.workers.dev) *(Muslim Wedding)*
 - **A6. Ameen & Nida**: [https://velora-demo-n09.velorain.workers.dev](https://velora-demo-n09.velorain.workers.dev) *(Muslim Wedding)*
 - **A7. Karthik & Nandhini**: [https://velora-demo-a3.pages.dev](https://velora-demo-a3.pages.dev) *(Hindu Wedding)*
-- **A8. Rehan & Afiya**: [https://velora-demo-n21.velorain.workers.dev](https://velora-demo-n21.velorain.workers.dev) *(Muslim Wedding)*
 - **A9. Adnan & Hanan**: [https://velora-demo-n07.velorain.workers.dev](https://velora-demo-n07.velorain.workers.dev) *(Muslim Wedding)*
 - **A10. Divya & Nikhil**: [https://velora-demo-a4.pages.dev](https://velora-demo-a4.pages.dev) *(Hindu Wedding)*
 - **A11. Tariq & Mahnoor**: [https://velora-demo-n29.velorain.workers.dev](https://velora-demo-n29.velorain.workers.dev) *(Muslim Wedding)*
@@ -84,7 +83,6 @@ VELORA features 61 fully interactive wedding website templates with live demos:
 - **D2. Aditi & Vihaan**: [https://velora-demo-n26.velorain.workers.dev](https://velora-demo-n26.velorain.workers.dev) *(Hindu Wedding)*
 - **D3. Arshad & Shifna**: [https://velora-demo-d1.pages.dev](https://velora-demo-d1.pages.dev) *(Muslim Wedding)*
 - **D4. Sanjay & Athira**: [https://velora-demo-n03.velorain.workers.dev](https://velora-demo-n03.velorain.workers.dev) *(Hindu Wedding)*
-- **D5. Edwin & Merin**: [https://velora-demo-n13.velorain.workers.dev](https://velora-demo-n13.velorain.workers.dev) *(Christian Wedding)*
 - **D6. Ayesha & Sajjad**: [https://velora-demo-d2.velorain.workers.dev](https://velora-demo-d2.velorain.workers.dev) *(Muslim Wedding)*
 - **D7. Aarav & Ananya**: [https://velora-demo-d3.pages.dev](https://velora-demo-d3.pages.dev) *(Hindu Wedding)*
 - **D8. Imran & Mehnaz**: [https://velora-demo-d4.pages.dev](https://velora-demo-d4.pages.dev) *(Muslim Wedding)*

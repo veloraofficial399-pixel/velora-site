@@ -52,7 +52,6 @@ const OVERRIDES = {
   C3: { hide: ['button[aria-label*="skip" i]', '.skip', '.skip-opening', '.music-toggle', '.music-btn'] },
   A5: { tap: [0.5, 0.5], wait: 0, afterOpen: 9500 }, // N19 Arham & Sehar
   E2: { tap: [0.5, 0.87], wait: 0, afterOpen: 1500 }, // N20 Areeba & Saad
-  A8: { tap: [0.5, 0.5], wait: 0, afterOpen: 9500 }, // N21 Rehan & Afiya
   B8: { tap: [0.5, 0.855], wait: 0, afterOpen: 1000 }, // N22 Sameera & Owais
   C2: { tap: [0.5, 0.72], wait: 0, afterOpen: 2000 }, // N23 Inaya & Faizan
   B11: { tap: [0.5, 0.5], wait: 1000, afterOpen: 2000 }, // N24 Rumaisa & Ehsan
